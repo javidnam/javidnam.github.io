@@ -1,0 +1,23 @@
+{
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.formatOnSave": false,
+  "files.eol": "\n",
+  "files.encoding": "utf8",
+
+  // Treat victims.js as plain JS (not a module), since it assigns a global
+  "javascript.validate.enable": false,
+
+  // File associations for syntax highlighting
+  "files.associations": {
+    "*.js": "javascript"
+  },
+
+  // Remind contributors that data must be verified
+  "editor.rulers": [100],
+
+  // Exclude noise from the explorer
+  "files.exclude": {
+    "**/.DS_Store": true
+  }
+}

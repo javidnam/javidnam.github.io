@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    // Claude AI integration
+    "anthropic.claude-code",
+    // Live preview of index.html without a build step
+    "ms-vscode.live-server",
+    // Farsi/RTL text editing support
+    "homayounmehrabani.vscode-rtl",
+    // JSON/JS formatting
+    "esbenp.prettier-vscode"
+  ]
+}

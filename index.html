@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Documenting people killed and injured during protests in Iran — January 2026">
+  <title>Iran Protest Victims | یادبود جانباختگان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        <div class="site-title">
+          <h1>
+            <span class="title-en">Iran Protest Victims</span>
+            <span class="title-divider">|</span>
+            <span class="title-fa">یادبود جانباختگان</span>
+          </h1>
+          <p class="subtitle" data-i18n="subtitle">Documenting lives lost to government violence — January 2026</p>
+        </div>
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+          <span id="langLabel">فارسی</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── STATS ──────────────────────────────────────────── -->
+  <section class="stats-section" aria-label="Statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card stat-card--killed">
+          <span class="stat-number" id="statKilled">0</span>
+          <span class="stat-label" data-i18n="statKilled">Total Killed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="statYear">0</span>
+          <span class="stat-label" data-i18n="statYear">Killed in 2026</span>
+        </div>
+        <div class="stat-card stat-card--injured">
+          <span class="stat-number" id="statInjured">0</span>
+          <span class="stat-label" data-i18n="statInjured">Injured</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="statTotal">0</span>
+          <span class="stat-label" data-i18n="statTotal">Total Documented</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SEARCH & FILTERS ───────────────────────────────── -->
+  <section class="search-section" aria-label="Search and filter">
+    <div class="container">
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search by name or city..."
+          aria-label="Search victims"
+          autocomplete="off"
+        >
+      </div>
+      <div class="filters">
+        <select id="filterStatus" aria-label="Filter by status">
+          <option value="all" data-i18n="filterAll">All</option>
+          <option value="killed" data-i18n="filterKilled">Killed</option>
+          <option value="injured" data-i18n="filterInjured">Injured</option>
+        </select>
+        <select id="filterYear" aria-label="Filter by year">
+          <option value="all" data-i18n="allYears">All Years</option>
+        </select>
+        <select id="filterCity" aria-label="Filter by city">
+          <option value="all" data-i18n="allCities">All Cities</option>
+        </select>
+        <select id="sortBy" aria-label="Sort results">
+          <option value="date-desc" data-i18n="sortNewest">Newest First</option>
+          <option value="date-asc"  data-i18n="sortOldest">Oldest First</option>
+          <option value="name-asc"  data-i18n="sortNameAZ">Name A–Z</option>
+          <option value="age-asc"   data-i18n="sortYoungest">Youngest First</option>
+        </select>
+      </div>
+      <p class="results-count" id="resultsCount" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ── VICTIMS GRID ───────────────────────────────────── -->
+  <main class="main-content">
+    <div class="container">
+      <div class="victims-grid" id="victimsGrid" role="list"></div>
+      <div class="empty-state hidden" id="emptyState" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <p data-i18n="noResults">No results found.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── PROFILE MODAL ──────────────────────────────────── -->
+  <div class="modal-overlay hidden" id="modalOverlay" role="presentation">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName" tabindex="-1">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="modal-body" id="modalBody">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ABOUT SECTION ──────────────────────────────────── -->
+  <section class="about-section">
+    <div class="container">
+      <h2 data-i18n="aboutTitle">About This Project</h2>
+      <p data-i18n="aboutText">
+        This project documents individuals killed and injured during protests in Iran in January 2026.
+        Our goal is to preserve their memory, honour their lives, and create a permanent record for
+        accountability. All information is sourced from verified reports, journalists, and human rights organisations.
+      </p>
+      <h3 data-i18n="contributeTitle">How to Add a Person</h3>
+      <p data-i18n="contributeText">
+        Open <code>data/victims.js</code> and copy the template at the top of the file.
+        Fill in the fields and add at least one verifiable source URL. Set <code>photo</code> to an image
+        path inside the <code>images/</code> folder, or leave it as <code>null</code>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <span data-i18n="footerText">Maintained by volunteers. Information may be incomplete.</span>
+        &nbsp;·&nbsp;
+        <span data-i18n="lastUpdatedLabel">Last updated:</span>
+        <span id="lastUpdated"></span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ────────────────────────────────────────── -->
+  <script src="data/victims.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
